@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!.python-version
+!pyproject.toml
+!uv.lock
+!src/
+!src/**
+!knowledge/
+!knowledge/**
+**/__pycache__/
+**/*.pyc

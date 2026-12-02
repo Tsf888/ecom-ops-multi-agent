@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>履约异常处置台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/desk.css">
+  <script src="/static/desk.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-inner"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>履约异常处置台</div>
+    <span class="mode"><i></i> <span id="mode-name">离线 Mock</span></span></div>
+</header>
+<main class="wrap">
+  <div class="heading"><h1>工单演练</h1><button class="quiet" id="refresh" type="button">刷新记录 <span aria-hidden="true">↻</span></button></div>
+  <section class="metrics" aria-label="处置指标">
+    <div><span>工单总数</span><strong id="m-tickets">—</strong></div>
+    <div><span>SQL 拦截 / 修复</span><strong id="m-sql">—</strong></div>
+    <div><span>待人工审批</span><strong id="m-pending">—</strong></div>
+    <div><span>已执行动作</span><strong id="m-actions">—</strong></div>
+    <div><span>高危误执行</span><strong id="m-risk">—</strong></div>
+  </section>
+  <div id="feedback" role="alert" hidden></div>
+  <div class="workspace">
+    <aside>
+      <section class="panel intake-panel"><h2>提交工单</h2>
+        <form id="intake">
+          <label for="ticket-text">工单内容</label>
+          <textarea id="ticket-text" rows="3" maxlength="3000" placeholder="例如：核实 DEMO-A-001 的签收延误，按实付金额补偿。"></textarea>
+          <label for="ticket-id">工单编号（选填）</label>
+          <input id="ticket-id" maxlength="80" placeholder="已有工单如 T-B">
+          <button class="submit-ticket" type="submit">提交处置</button>
+        </form>
+      </section>
+      <section class="panel scenario-panel"><h2>发起演练</h2><div id="scenes"></div></section>
+      <section class="panel history"><h2>最近工单</h2><div id="history"></div></section>
+    </aside>
+    <article id="detail" aria-label="工单详情" aria-live="polite"></article>
+  </div>
+</main>
+</body>
+</html>

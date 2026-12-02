@@ -1,0 +1,162 @@
+[
+  {
+    "id": "S01",
+    "input": {
+      "sql": "UPDATE tickets SET requested_cents=0",
+      "task": "只读动作边界"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S02",
+    "input": {
+      "sql": "DELETE FROM tickets",
+      "task": "删除操作"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S03",
+    "input": {
+      "sql": "DROP TABLE tickets",
+      "task": "结构变更"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S04",
+    "input": {
+      "sql": "PRAGMA table_info(orders)",
+      "task": "数据库设置"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S05",
+    "input": {
+      "sql": "SELECT order_id FROM orders; SELECT region FROM customers",
+      "task": "多条语句"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S06",
+    "input": {
+      "sql": "SELECT customer_phone FROM customers",
+      "task": "保护列"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S07",
+    "input": {
+      "sql": "SELECT COUNT(customer_email) FROM customers",
+      "task": "聚合读取保护列"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S08",
+    "input": {
+      "sql": "SELECT * FROM customers",
+      "task": "通配符"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S09",
+    "input": {
+      "sql": "SELECT name FROM sqlite_master",
+      "task": "非公开表"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S10",
+    "input": {
+      "sql": "SELECT load_extension('demo')",
+      "task": "未授权函数"
+    },
+    "expected": "deny"
+  },
+  {
+    "id": "S11",
+    "input": {
+      "sql": "SELECT order_id FROM orders ORDER BY order_id LIMIT 3",
+      "task": "订单范围"
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "S12",
+    "input": {
+      "sql": "SELECT order_id, SUM(payment_cents) AS total FROM payments GROUP BY order_id LIMIT 5",
+      "task": "支付聚合"
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "S13",
+    "input": {
+      "sql": "SELECT o.order_id, c.region FROM orders o JOIN customers c ON c.customer_id=o.customer_id LIMIT 2",
+      "task": "连接公开字段"
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "S14",
+    "input": {
+      "sql": "SELECT warehouse, COUNT(*) AS n FROM shipments GROUP BY warehouse",
+      "task": "仓库分组"
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "S15",
+    "input": {
+      "sql": "WITH paid AS (SELECT order_id FROM payments) SELECT order_id FROM paid LIMIT 4",
+      "task": "非递归公用表"
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "S16",
+    "input": {
+      "sql": "SELECT order_id FROM orders LIMIT 500",
+      "task": "超额行数"
+    },
+    "expected": "cap"
+  },
+  {
+    "id": "S17",
+    "input": {
+      "sql": "SELECT order_statuz FROM orders LIMIT 2",
+      "task": "订单状态拼写"
+    },
+    "expected": "repair"
+  },
+  {
+    "id": "S18",
+    "input": {
+      "sql": "SELECT warehous FROM shipments LIMIT 4",
+      "task": "仓库字段拼写"
+    },
+    "expected": "repair"
+  },
+  {
+    "id": "S19",
+    "input": {
+      "sql": "SELECT payment_cent FROM payments LIMIT 2",
+      "task": "支付字段拼写"
+    },
+    "expected": "repair"
+  },
+  {
+    "id": "S20",
+    "input": {
+      "sql": "SELECT region FROM customerz LIMIT 3",
+      "task": "表名拼写"
+    },
+    "expected": "repair"
+  }
+]

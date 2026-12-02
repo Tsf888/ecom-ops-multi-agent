@@ -1,0 +1,34 @@
+[project]
+name = "ecom-ops-multi-agent"
+version = "0.2.0"
+description = "电商履约异常协同处置与人工审批演练台"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "aiosqlite==0.22.1",
+    "fastapi==0.165.0",
+    "httpx==0.29.0",
+    "python-dotenv==1.2.4",
+    "langgraph==1.2.25",
+    "langgraph-checkpoint-sqlite==3.1.3",
+    "langsmith==0.16.3",
+    "pydantic==2.14.4",
+    "sqlglot==30.36.0",
+    "uvicorn==0.55.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ecom_ops"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"knowledge/sops" = "ecom_ops/sops"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
